@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photogram</title>
+    <link rel="stylesheet" href="/css/instamain.css">
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZmS9CtaizO9n07q7tCibKpTp4DskwHj5p2w&s" alt="Instagram Icon" style="height: 30px;">
+            <h1>INSTAGRAM</h1>
+        </div>
+        <nav>
+            <button id="post-btn"><a href="/auth/post" style="text-decoration: none;color: white;">Post</a></button>
+            <button id="profile-btn">Profile</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="feed-section" class="content-section">
+            <% post.forEach((element,index)=>{%>
+            <div class="post-card">
+                <input type="hidden" id="postid<%= index%>" value="<%= element._id%>">
+                <div class="post-header" style="display: flex; flex-direction: row; justify-content: space-between;">
+                    <div>
+                        <span class="user-icon"><i class="ri-user-line"></i></span>
+                    <span class="username"><%= element.username%></span>
+                    </div>
+                    <% if(element.IsEdit) {%>
+                    <div>
+                        <span class="edit" id="edit" data-index="<%= index %>"><button>edit</button></span>
+                        <span class="delete" id="delete" data-index="<%= index %>"><button>delete</button></span>
+                    </div>
+                    <%} %>
+                    
+                    
+                </div>
+                <hr>
+                <p class="caption"><%= element.postname%></p>
+                <div class="post-image-container">
+                    <img src="<%= element.imgurl %>" alt="Cloud technology illustration" class="post-image">
+                </div>
+                <div class="post-actions">
+                    <button class="like-btn like" data-index="<%= index %>">
+                        <% if(element.islike)  {%>
+                            <i class="ri-heart-fill liked"></i>
+                            <%} else{%>
+                                <i class="ri-heart-line"></i>
+                                <%}%>
+                      </button>
+                </div>
+            </div>
+            <% })%>
+            </section>
+            <form action="/auth/post/edit" method="POST" class="space-y-6">
+                
+               <input type="hidden" name="postId" id="postId" value="">
+                <div>
+                    <label for="postname" class="block text-sm font-medium text-gray-700 mb-1">POSTNAME</label>
+                    <input type="text" name="postname" id="postname" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
+                           placeholder="Enter the title of your post">
+                </div>
+    
+                <!-- IMAGEURL Field -->
+                <div>
+                    <label for="imgurl" class="block text-sm font-medium text-gray-700 mb-1">IMAGE URL</label>
+                    <input type="url" name="imgurl" id="imgurl"
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
+                           placeholder="Optional image link (e.g., https://example.com/image.jpg)">
+                </div>
+    
+                
+                <div>
+                    <label for="content" class="block text-sm font-medium text-gray-700 mb-1">CONTENT</label>
+                    <textarea name="content" id="content" rows="6" required
+                              class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
+                              placeholder="Write your main content here..."></textarea>
+                </div>
+    
+                
+                <div class="flex items-center pt-2">
+                    <input type="checkbox" name="isPublic" id="isPublic"
+                           class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                    <label for="isPublic" class="ml-2 block text-sm text-gray-900">
+                        Make this post **Public**
+                    </label>
+                </div>
+    
+                
+                <div>
+                    <button type="submit"
+                            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out transform hover:scale-[1.01]">
+                        Create Post
+                    </button>
+                </div>
+    
+            </form>
+
+    </main>
+
+
+   
+    
+    
+            
+     
+   
+
+    <script src="/js/instamain.js"></script>
+</body>
+</html>

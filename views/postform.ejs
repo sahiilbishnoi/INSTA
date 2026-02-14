@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+   
+    <div class="w-full max-w-lg bg-white p-8 md:p-10 rounded-xl shadow-2xl transition-all duration-300">
+
+
+        <form action="/auth/post" method="POST" class="space-y-6">
+            
+           
+            <div>
+                <label for="postname" class="block text-sm font-medium text-gray-700 mb-1">POSTNAME</label>
+                <input type="text" name="postname" id="postname" required
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
+                       placeholder="Enter the title of your post">
+            </div>
+
+            <!-- IMAGEURL Field -->
+            <div>
+                <label for="imgurl" class="block text-sm font-medium text-gray-700 mb-1">IMAGE URL</label>
+                <input type="url" name="imgurl" id="imgurl"
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
+                       placeholder="Optional image link (e.g., https://example.com/image.jpg)">
+            </div>
+
+            
+            <div>
+                <label for="content" class="block text-sm font-medium text-gray-700 mb-1">CONTENT</label>
+                <textarea name="content" id="content" rows="6" required
+                          class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
+                          placeholder="Write your main content here..."></textarea>
+            </div>
+
+            
+            <div class="flex items-center pt-2">
+                <input type="checkbox" name="isPublic" id="isPublic"
+                       class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                <label for="isPublic" class="ml-2 block text-sm text-gray-900">
+                    Make this post **Public**
+                </label>
+            </div>
+
+            
+            <div>
+                <button type="submit"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out transform hover:scale-[1.01]">
+                    Create Post
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+   
+</body>
+</html>

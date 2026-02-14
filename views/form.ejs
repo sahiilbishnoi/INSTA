@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Body and Layout Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+            margin: 0;
+        }
+
+        /* Card Container Styling - Matches the previous design */
+        .login-container {
+            width: 100%;
+            max-width: 400px; /* Equivalent to max-w-sm */
+            background-color: white;
+            padding: 40px; /* Equivalent to p-10 */
+            border-radius: 12px; /* Equivalent to rounded-xl */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* Equivalent to shadow-2xl */
+            text-align: center;
+        }
+
+        /* Header Styling */
+        .otp-header {
+            font-size: 1.875rem; /* Equivalent to text-3xl */
+            font-weight: 800; /* Equivalent to font-extrabold */
+            color: #1f2937; /* Equivalent to text-gray-900 */
+            margin-bottom: 8px; /* Equivalent to mb-2 */
+        }
+
+        .otp-subtext {
+            color: #6b7280; /* Equivalent to text-gray-500 */
+            margin-bottom: 32px; /* Equivalent to mb-8 */
+            font-size: 0.875rem; /* Equivalent to text-sm */
+        }
+
+        /* Single OTP Input Styling */
+        .otp-input {
+            width: 100%;
+            padding: 12px 16px; /* Similar to p-3/p-4 */
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 24px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px; /* Equivalent to rounded-lg */
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .otp-input:focus {
+            border-color: #4f46e5; /* Indigo-600 */
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.5);
+        }
+
+        /* Verify Button Styling - Matches the previous design */
+        .verify-button {
+            width: 100%;
+            padding: 12px; /* Equivalent to py-3 */
+            background-color: #4f46e5; /* Indigo-600 */
+            color: white;
+            font-weight: 600; /* Equivalent to font-semibold */
+            border: none;
+            border-radius: 8px; /* Equivalent to rounded-lg */
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06); /* Equivalent to shadow-md */
+            transition: background-color 0.15s ease-in-out;
+        }
+
+        .verify-button:hover {
+            background-color: #4338ca; /* Indigo-700 */
+        }
+
+        .verify-button:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.5); /* Equivalent to focus:ring-4 */
+        }
+
+        /* Resend Link Area */
+        .resend-area {
+            margin-top: 24px;
+            font-size: 0.875rem;
+            color: #4b5563; /* Equivalent to text-gray-600 */
+        }
+        .resend-link {
+            color: #4f46e5; /* Indigo-600 */
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .resend-link:hover {
+            color: #3730a3; /* Indigo-800 */
+        }
+    </style>
+</head>
+<body>
+   
+       
+    <!-- OTP Card Container -->
+    <div class="login-container">
+
+      <!-- Header -->
+      <h1 class="otp-header">ENTER OTP</h1>
+      <p class="otp-subtext">
+          We sent a code to **user@example.com**. Please enter it below.
+      </p>
+
+      <!-- Form will perform a standard submission (page refresh) -->
+      
+          <!-- Single OTP Input -->
+          <input name="otp" id="otp-field" type="text" placeholder="enter otp (6 digits)" maxlength="6" inputmode="numeric" required class="otp-input" />
+
+          <!-- Verification Button -->
+          <button type="submit" data-id="<%= email%>" class="verify-button">
+              Verify
+          </button>
+    
+
+      <!-- Resend Link -->
+      <div class="resend-area">
+          Didn't receive the code?
+          <a href="#" class="resend-link">Resend Code (30s)</a>
+      </div>
+  </div>
+
+
+    <script>
+    let input=document.querySelector("input")
+    let button=document.querySelector("button")
+    button.addEventListener("click", async()=>{
+      let email=button.getAttribute("data-id")
+      console.log(email);
+      let response=await fetch("/auth/verify-otp",{
+        method:"POST",
+        headers:{
+            "Content-type":"application/json"
+        },
+        body:JSON.stringify({email,otp:input.value})
+      }) 
+      let data=await response.json()
+      window.location.href=data.redirect
+    })
+    </script>
+</body>
+</html>
+
